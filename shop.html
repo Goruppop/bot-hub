@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<!--
+  GI'S DIGITAL SHOP
+  To edit the shop, search for "EDIT HERE" below.
+  Upload only shop.html and the small previews in img/ to GitHub.
+  Never upload the paid product files or the full-size wallpaper ZIP.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Static SEO tags: social apps may not run JavaScript, so also update these if you rename the shop. -->
+  <title>Flip Notes | Depop Guides & iPhone Wallpapers</title>
+  <meta name="description" content="Digital downloads for Depop resellers, plus glowing Crystal Glow iPhone wallpapers. Pricing help, copy-paste listing templates, and phone backgrounds.">
+  <meta name="theme-color" content="#0e0c15">
+  <link rel="canonical" href="https://goruppop.github.io/bot-hub/shop.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Flip Notes">
+  <meta property="og:title" content="Flip Notes | Depop Guides & iPhone Wallpapers">
+  <meta property="og:description" content="Digital downloads for Depop resellers, plus glowing Crystal Glow iPhone wallpapers.">
+  <meta property="og:url" content="https://goruppop.github.io/bot-hub/shop.html">
+  <meta property="og:image" content="https://goruppop.github.io/bot-hub/crystal-preview-1.webp">
+  <meta property="og:image:alt" content="Preview of a pink and cyan crystal strawberry iPhone wallpaper">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Flip Notes | Depop Guides & iPhone Wallpapers">
+  <meta name="twitter:description" content="Digital downloads for Depop resellers, plus glowing Crystal Glow iPhone wallpapers.">
+  <meta name="twitter:image" content="https://goruppop.github.io/bot-hub/crystal-preview-1.webp">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23d9ff66'/%3E%3Cpath d='M32 8l6.5 17.5L56 32l-17.5 6.5L32 56l-6.5-17.5L8 32l17.5-6.5z' fill='%23100e16'/%3E%3C/svg%3E">
+
+<script>
+/* ==========================================================================
+   EDIT HERE — ALL SHOP CONTENT
+   Change only the text between quotes, or the numbers.
+   Keep the commas, quotes, and brackets as they are.
+   Text marked [Placeholder] is temporary. Replace it before starting sales.
+   ========================================================================== */
+
+const SHOP = {
+  name: "Flip Notes",   // Shop name
+  logo: "✦",
+  tagline: "Pricing guides and listing templates for Depop resellers, plus glowing phone wallpapers.",
+  contactEmail: "",          // PLACEHOLDER: use a public email you're OK sharing
+
+  // true = show a draft banner and placeholder labels. Set to false once everything is final.
+  showDraftNotice: false,
+  draftNotice: "Draft preview: shop details, descriptions, and prices are placeholders.",
+
+  url: "https://goruppop.github.io/bot-hub/shop.html",
+  seoTitle: "",                              // Leave empty to use the shop name
+  seoDescription: "Pricing guides and listing templates for Depop resellers, plus glowing phone wallpapers.",
+  socialImage: "crystal-preview-1.webp",
+
+  nav: { products: "The drops", faq: "FAQ" },
+  hero: {
+    eyebrow: "Digital goods, zero shipping",
+    headline: "Good finds.",                  // First line of the big headline
+    highlight: "Great flips.",               // Second, highlighted line
+    cta: "Explore the drops",
+    secondary: "How it works"
+  },
+  perks: ["Digital downloads", "One-time purchase", "Works on your phone"],
+
+  productsHeading: "Meet the first drop.",
+  productsIntro: "Pricing help and listing templates for your Depop closet, plus fresh wallpapers for your phone.",
+
+  comingSoonLabel: "Coming soon",
+  buyLabel: "Buy now",
+  insideLabel: "What's inside",
+  placeholderPriceLabel: "placeholder price",
+  priceNote: "one-time",
+  previewLabel: "Enlarge preview",
+  closeLabel: "Close preview",
+
+  // FAQ answers. Confirm the refund policy and match it in each Gumroad product.
+  faqHeading: "Questions? Answered.",
+  faq: [
+    {
+      q: "Is this an instant download?",
+      a: "Yes. Every product here is a digital download. Nothing physical gets shipped. On Gumroad, your download is available right after your payment goes through."
+    },
+    {
+      q: "How do I get my file?",
+      a: "Tap Buy now and pay on the checkout page. Enter an email address you can access. Gumroad emails you a receipt with your download link, and you don't need a Gumroad account to buy. If you can't find it, check your spam folder."
+    },
+    {
+      q: "What is your refund policy?",
+      a: "All sales final on digital downloads; message me if a file won't open."
+    },
+    {
+      q: "Can I use these on my iPhone?",
+      a: "Yes. These products are made to be opened on your phone, and you can download them to the Files app."
+    }
+  ],
+
+  footerNote: "Not affiliated with Depop or the brands mentioned.",
+  contactLabel: "Contact",
+  contactPending: "Contact details coming soon",
+  backToTop: "Back to top"
+};
+
+// PRODUCTS: add, remove, or edit products here. The page updates automatically.
+// price: a number in US dollars, like 8 or 8.5.
+// priceIsPlaceholder: change to false when the real price is set.
+// checkoutUrl: paste a Gumroad product link (https://...) or a Stripe Payment Link.
+//   Leave checkoutUrl as "" to keep the product disabled as "Coming soon".
+// image: small preview only, for example "crystal-preview-1.webp". Leave "" to use the illustrated cover.
+const PRODUCTS = [
+  {
+    id: "depop-pricing-cheat-sheet",
+    category: "For Depop sellers",
+    title: "Depop Pricing Cheat Sheet",
+    description: "A 7-page pricing guide made to read on your phone: list high to draw offers, set a floor you won't go below, and counter lowballs instead of accepting them.",
+    bullets: [
+      "The list-high, hold-your-floor method with a real counter-offer example",
+      "Depop's current US fees with estimated payouts",
+      "Real comps table: retail, Depop range, list, and floor for 7 items",
+      "Brand-tier guide with typical resale ranges",
+      "Spotting fakes, plus Goodwill Outlet and half-off sourcing tips"
+    ],
+    price: 9,
+    priceIsPlaceholder: false,
+    image: "",
+    imageAlt: "",
+    gallery: [],
+    cover: {
+      theme: "lime",
+      top: "RESELLER NOTES",
+      heading: "Know your\nprice.",
+      alt: "Illustrated lime-green cover for the Depop Pricing Cheat Sheet",
+      rows: [
+        ["Item", "List", "Floor"],
+        ["Brand A", "$--", "$--"],
+        ["Brand B", "$--", "$--"],
+        ["Brand C", "$--", "$--"]
+      ]
+    },
+    checkoutUrl: ""
+  },
+  {
+    id: "depop-listing-templates",
+    category: "For Depop sellers",
+    title: "Depop Listing Templates",
+    description: "Copy-paste listing templates for Depop, made to fill in from your phone, with checklists and ready-made buyer replies so you photograph, answer, and ship faster.",
+    bullets: [
+      "10 templates: hoodies, joggers, jeans, jackets, tees, sneakers, band tees, jerseys, puffers, bundles",
+      "Title formula, fill-in description, and hashtag set for each",
+      "Photo checklist and shipping checklist",
+      "Canned buyer replies for availability, lowballs, and bundles"
+    ],
+    price: 7,
+    priceIsPlaceholder: false,
+    image: "",
+    imageAlt: "",
+    gallery: [],
+    cover: {
+      theme: "lavender",
+      top: "COPY. PASTE. LIST.",
+      heading: "Listing\nmade easy.",
+      alt: "Illustrated lavender cover showing title, description, and hashtag templates",
+      chips: ["Title + brand + size", "Description + details + condition", "#hashtags #style"]
+    },
+    checkoutUrl: ""
+  },
+  {
+    id: "crystal-glow-wallpapers",
+    category: "For your phone",
+    title: "Crystal Glow Wallpaper Pack v2",
+    description: "10 dark-mode wallpapers with glowing crystal designs, upgraded for modern iPhone screens, with clean dark tops so your clock and widgets stay readable.",
+    bullets: [
+      "10 wallpapers, from Cyan Prism to Midnight Opal",
+      "1290 × 2796 resolution for modern iPhones",
+      "Dark backgrounds for dark mode and always-on displays",
+      "One ZIP download you can save straight to your phone"
+    ],
+    price: 3,
+    priceIsPlaceholder: false,
+    image: "",                 // The gallery below is used for this product
+    imageAlt: "",
+    gallery: [
+      { src: "crystal-preview-1.webp", alt: "Preview of a glowing pink and cyan crystal strawberry wallpaper" },
+      { src: "crystal-preview-2.webp", alt: "Preview of a purple glass swirl wallpaper on a dark background" },
+      { src: "crystal-preview-3.webp", alt: "Preview of blue and purple crystal mountains wallpaper" }
+    ],
+    cover: { theme: "pink" },
+    checkoutUrl: ""
+  }
+];
+
+/* ======================= END OF EDITABLE CONTENT ======================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+
+  function el(tag, className, content) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (content !== undefined && content !== null) node.textContent = String(content);
+    return node;
+  }
+
+  function $(id) { return document.getElementById(id); }
+
+  // Only full HTTPS checkout links can activate a Buy button.
+  function safeCheckout(value) {
+    if (typeof value !== "string" || !value.trim()) return "";
+    try {
+      const url = new URL(value.trim());
+      return url.protocol === "https:" && url.hostname ? url.href : "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function money(value) {
+    const n = Number(value);
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+      maximumFractionDigits: 2
+    }).format(Number.isFinite(n) ? n : 0);
+  }
+
+  function icon(text) {
+    const s = el("span", "", text);
+    s.setAttribute("aria-hidden", "true");
+    return s;
+  }
+
+  function picture(src, alt, lazy) {
+    const img = el("img");
+    img.src = src;
+    img.alt = alt;
+    img.width = 360;
+    img.height = 640;
+    img.decoding = "async";
+    if (lazy) img.loading = "lazy";
+    return img;
+  }
+
+  function setMeta(selector, value) {
+    const node = document.querySelector(selector);
+    if (node) node.setAttribute("content", value);
+  }
+
+  function renderSEO() {
+    const title = SHOP.seoTitle || (SHOP.name + " | Digital Downloads");
+    document.title = title;
+    setMeta('meta[name="description"]', SHOP.seoDescription);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[name="twitter:title"]', title);
+    setMeta('meta[property="og:description"]', SHOP.seoDescription);
+    setMeta('meta[name="twitter:description"]', SHOP.seoDescription);
+    setMeta('meta[property="og:site_name"]', SHOP.name);
+    setMeta('meta[property="og:url"]', SHOP.url);
+    document.querySelector('link[rel="canonical"]').setAttribute("href", SHOP.url);
+    if (SHOP.socialImage) {
+      const absolute = new URL(SHOP.socialImage, SHOP.url).href;
+      setMeta('meta[property="og:image"]', absolute);
+      setMeta('meta[name="twitter:image"]', absolute);
+    }
+  }
+
+  function brand() {
+    const a = el("a", "brand");
+    a.href = "#top";
+    const logo = el("span", "logo", SHOP.logo);
+    logo.setAttribute("aria-hidden", "true");
+    a.append(logo, el("span", "brand-name", SHOP.name));
+    return a;
+  }
+
+  function buildCover(p) {
+    const cover = p.cover || {};
+    const theme = ["lime", "lavender", "pink"].includes(cover.theme) ? cover.theme : "lime";
+    const wrap = el("div", "cover cover-" + theme);
+
+    if (p.image) {
+      const img = picture(p.image, p.imageAlt || p.title, true);
+      img.className = "single-image";
+      wrap.append(img);
+      return wrap;
+    }
+
+    if (p.gallery && p.gallery.length) {
+      const row = el("div", "gallery");
+      p.gallery.forEach(function (g) {
+        const b = el("button", "gallery-item");
+        b.type = "button";
+        b.setAttribute("aria-label", SHOP.previewLabel + ": " + g.alt);
+        b.append(picture(g.src, g.alt, true));
+        b.addEventListener("click", function () {
+          const dialog = $("preview-dialog");
+          $("dialog-image").src = g.src;
+          $("dialog-image").alt = g.alt;
+          if (typeof dialog.showModal === "function") dialog.showModal();
+        });
+        row.append(b);
+      });
+      wrap.append(row);
+      return wrap;
+    }
+
+    wrap.setAttribute("role", "img");
+    wrap.setAttribute("aria-label", cover.alt || p.title);
+    const paper = el("div", "paper");
+    paper.setAttribute("aria-hidden", "true");
+
+    const top = el("div", "paper-top");
+    top.append(el("span", "", cover.top || p.category), el("span", "", "✦"));
+    paper.append(top, el("div", "paper-heading", cover.heading || p.title));
+
+    if (cover.rows && cover.rows.length) {
+      const table = el("div", "mini-table");
+      cover.rows.forEach(function (r) {
+        const line = el("div", "mini-row");
+        r.forEach(function (cell) { line.append(el("span", "", cell)); });
+        table.append(line);
+      });
+      paper.append(table);
+    }
+    if (cover.chips && cover.chips.length) {
+      const chips = el("div", "mini-chips");
+      cover.chips.forEach(function (c) { chips.append(el("div", "mini-chip", c)); });
+      paper.append(chips);
+    }
+    wrap.append(paper);
+    return wrap;
+  }
+
+  function buildProduct(p, index) {
+    const card = el("article", "product");
+    card.id = "product-" + p.id;
+    card.append(buildCover(p));
+
+    const body = el("div", "product-body");
+    const meta = el("div", "product-meta");
+    const count = String(index + 1).padStart(2, "0");
+    const num = el("span", "product-number", count);
+    num.setAttribute("aria-hidden", "true");
+    meta.append(el("span", "category", p.category), num);
+
+    const h = el("h3", "", p.title);
+    h.id = "title-" + p.id;
+    card.setAttribute("aria-labelledby", h.id);
+
+    body.append(meta, h, el("p", "description", p.description));
+    body.append(el("h4", "", SHOP.insideLabel));
+    const list = el("ul", "inside");
+    (p.bullets || []).forEach(function (b) { list.append(el("li", "", b)); });
+    body.append(list);
+
+    const purchase = el("div", "purchase");
+    const priceLine = el("div", "price-line");
+    priceLine.append(el("span", "price", money(p.price)));
+    const note = el("span", "price-note", SHOP.priceNote);
+    if (p.priceIsPlaceholder) {
+      note.textContent = SHOP.placeholderPriceLabel;
+      note.classList.add("is-placeholder");
+    }
+    priceLine.append(note);
+
+    const checkout = safeCheckout(p.checkoutUrl);
+    let button;
+    if (checkout) {
+      button = el("a", "button primary buy");
+      button.href = checkout;
+      button.append(el("span", "", SHOP.buyLabel), icon("↗"));
+      button.setAttribute("aria-label", SHOP.buyLabel + ": " + p.title + ", " + money(p.price));
+    } else {
+      button = el("button", "button buy", SHOP.comingSoonLabel);
+      button.type = "button";
+      button.disabled = true;
+      button.setAttribute("aria-label", SHOP.comingSoonLabel + ": " + p.title);
+    }
+    purchase.append(priceLine, button);
+    body.append(purchase);
+    card.append(body);
+    return card;
+  }
+
+  function render() {
+    renderSEO();
+
+    $("draft").hidden = !SHOP.showDraftNotice;
+    $("draft").textContent = SHOP.draftNotice;
+
+    $("header-brand").replaceChildren(brand());
+    $("nav-products").textContent = SHOP.nav.products;
+    $("nav-faq").textContent = SHOP.nav.faq;
+
+    $("hero-eyebrow").textContent = SHOP.hero.eyebrow;
+    $("hero-line").textContent = SHOP.hero.headline;
+    $("hero-highlight").textContent = SHOP.hero.highlight;
+    $("hero-tagline").textContent = SHOP.tagline;
+    $("hero-cta").replaceChildren(el("span", "", SHOP.hero.cta), icon("↓"));
+    $("hero-secondary").textContent = SHOP.hero.secondary;
+
+    $("perks").replaceChildren(...SHOP.perks.map(function (p) { return el("li", "", p); }));
+
+    // Use the first available gallery or product images in the hero.
+    const heroImages = [];
+    PRODUCTS.forEach(function (p) {
+      if (p.image) heroImages.push({ src: p.image, alt: p.imageAlt || p.title });
+      (p.gallery || []).forEach(function (g) { heroImages.push(g); });
+    });
+    const art = $("hero-art");
+    art.replaceChildren();
+    heroImages.slice(0, 3).forEach(function (g) {
+      const phone = el("div", "hero-phone");
+      // Decorative duplicate of the product preview; the product image carries the description.
+      phone.append(picture(g.src, "", false));
+      art.append(phone);
+    });
+    art.hidden = heroImages.length === 0;
+
+    $("products-heading").textContent = SHOP.productsHeading;
+    $("products-intro").textContent = SHOP.productsIntro;
+    $("product-grid").replaceChildren(...PRODUCTS.map(buildProduct));
+
+    $("faq-heading").textContent = SHOP.faqHeading;
+    $("faq-list").replaceChildren(...SHOP.faq.map(function (item) {
+      const d = el("details", "faq-item");
+      const s = el("summary", "", item.q);
+      const plus = icon("+");
+      plus.className = "faq-icon";
+      s.append(plus);
+      d.append(s, el("p", "", item.a));
+      return d;
+    }));
+
+    $("footer-brand").replaceChildren(brand());
+    $("footer-copy").textContent = "© " + new Date().getFullYear() + " " + SHOP.name;
+    $("footer-note").textContent = SHOP.footerNote;
+    $("back-top").textContent = SHOP.backToTop;
+
+    const email = (SHOP.contactEmail || "").trim();
+    const contact = $("contact");
+    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && !/@example\.(com|org|net)$/i.test(email);
+    if (validEmail) {
+      const a = el("a", "", SHOP.contactLabel + ": " + email);
+      a.href = "mailto:" + email;
+      contact.replaceChildren(a);
+    } else {
+      contact.textContent = SHOP.contactPending + (SHOP.showDraftNotice ? " [Placeholder: " + email + "]" : "");
+    }
+
+    const close = $("dialog-close");
+    close.textContent = "×";
+    close.setAttribute("aria-label", SHOP.closeLabel);
+    $("preview-dialog").setAttribute("aria-label", SHOP.previewLabel);
+  }
+
+  const dialog = $("preview-dialog");
+  $("dialog-close").addEventListener("click", function () { dialog.close(); });
+  dialog.addEventListener("click", function (event) {
+    if (event.target === dialog) dialog.close();
+  });
+
+  render();
+});
+</script>
+
+<style>
+  :root {
+    --bg: #0e0c15;
+    --surface: #191624;
+    --line: #383147;
+    --text: #f7f4ff;
+    --muted: #c0b9cf;
+    --lime: #d9ff66;
+    --lavender: #c9b6ff;
+    --pink: #ffb0d7;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 16px; background: var(--bg); color-scheme: dark; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(ellipse 90% 620px at 85% 0%, rgba(112, 72, 190, .32), transparent 70%),
+      radial-gradient(ellipse 70% 500px at 0% 180px, rgba(218, 91, 164, .12), transparent 70%),
+      var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: inherit; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
+  .skip {
+    position: absolute; left: 16px; top: -100px; z-index: 20;
+    background: var(--lime); color: #100e16; padding: 12px 16px; border-radius: 10px;
+  }
+  .skip:focus { top: 8px; }
+  .wrap { width: min(1160px, 100%); margin-inline: auto; padding-inline: 20px; }
+  .draft {
+    margin: 0; padding: 10px 20px; text-align: center;
+    background: #302744; color: #f1eaff; font-size: 13px; font-weight: 600;
+  }
+  header { border-bottom: 1px solid rgba(255,255,255,.1); }
+  .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding-block: 10px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-weight: 800; letter-spacing: -.03em; }
+  .brand-name { overflow-wrap: anywhere; }
+  .logo { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--lime); color: #100e16; font-size: 25px; line-height: 1; }
+  nav { display: flex; gap: 4px; margin-left: auto; }
+  nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 10px; color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 650; }
+  nav a:hover { color: var(--lime); }
+
+  .hero { padding-block: 38px 30px; }
+  .eyebrow, .category {
+    font-size: 12px; line-height: 1.3; text-transform: uppercase; letter-spacing: .12em; font-weight: 800;
+  }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--lavender); margin: 0 0 18px; }
+  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 12px var(--lime); }
+  h1 {
+    margin: 0; font-size: clamp(48px, 14.5vw, 88px); line-height: .94;
+    letter-spacing: -.065em; font-weight: 850; overflow-wrap: anywhere;
+  }
+  h1 span { display: block; }
+  h1 .highlight { color: var(--lime); }
+  .tagline { max-width: 460px; margin: 20px 0 24px; color: var(--muted); font-size: 18px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    min-height: 50px; min-width: 44px; padding: 12px 20px;
+    border: 1px solid transparent; border-radius: 999px;
+    font: inherit; font-weight: 800; text-decoration: none; cursor: pointer;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .primary { background: var(--lime); color: #12100f; }
+  .primary:hover { background: #e7ff99; transform: translateY(-1px); }
+  .secondary { border-color: #625979; color: var(--text); background: rgba(255,255,255,.04); }
+  .secondary:hover { background: rgba(255,255,255,.1); }
+
+  .hero-art {
+    position: relative; height: 310px; margin-top: 28px;
+    display: flex; justify-content: center; align-items: center;
+    isolation: isolate;
+  }
+  .hero-art::before {
+    content: ""; position: absolute; z-index: -1;
+    width: 280px; height: 280px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,182,255,.38), rgba(255,176,215,.13) 48%, transparent 70%);
+  }
+  .hero-phone {
+    position: absolute; width: 142px; aspect-ratio: 9 / 16;
+    border: 4px solid #393145; border-radius: 24px; overflow: hidden;
+    background: #050508; box-shadow: 0 22px 40px rgba(0,0,0,.5);
+  }
+  .hero-phone img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .hero-phone:nth-child(1) { z-index: 3; transform: translateY(-4px) rotate(-2deg); width: 154px; }
+  .hero-phone:nth-child(2) { z-index: 1; transform: translate(-112px, 16px) rotate(-13deg); }
+  .hero-phone:nth-child(3) { z-index: 2; transform: translate(112px, 16px) rotate(13deg); }
+
+  .perks {
+    list-style: none; margin: 0; padding: 16px 0;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px;
+    border-block: 1px solid var(--line); color: var(--muted); font-size: 13px; font-weight: 650;
+  }
+  .perks li::before { content: "✦"; content: "✦" / ""; color: var(--lime); margin-right: 7px; }
+
+  .section { padding-block: 48px 12px; }
+  h2 { margin: 0 0 10px; font-size: clamp(32px, 8vw, 46px); line-height: 1.05; letter-spacing: -.045em; }
+  .section-intro { margin: 0 0 26px; color: var(--muted); max-width: 620px; }
+  .product-grid { display: grid; gap: 22px; }
+  .product {
+    min-width: 0; display: flex; flex-direction: column; overflow: hidden;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+  }
+  .cover { position: relative; height: 290px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .cover-lime { background: radial-gradient(circle at 80% 15%, #efffae, transparent 45%), #c9ef58; }
+  .cover-lavender { background: radial-gradient(circle at 80% 15%, #f0e5ff, transparent 45%), #baa4f5; }
+  .cover-pink { background: radial-gradient(circle at 80% 10%, #a85b91, transparent 55%), linear-gradient(145deg, #653c83, #34204e); }
+  .paper {
+    width: 76%; min-height: 240px; padding: 20px;
+    background: #f8f5ed; color: #17131f; border-radius: 8px;
+    box-shadow: 9px 12px 0 rgba(20,15,30,.22);
+    transform: rotate(-4deg); margin: 12px 0;
+  }
+  .cover-lavender .paper { transform: rotate(4deg); }
+  .paper-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid #d6d0df; padding-bottom: 9px; font-size: 10px; letter-spacing: .13em; font-weight: 800; }
+  .paper-heading { margin: 13px 0; white-space: pre-line; font-size: 39px; line-height: .91; letter-spacing: -.055em; font-weight: 900; }
+  .mini-row { display: grid; grid-template-columns: 1.5fr 1fr 1fr; padding: 5px 0; border-bottom: 1px solid #ded8e5; font-size: 12px; }
+  .mini-row:first-child { font-weight: 800; }
+  .mini-chips { display: grid; gap: 7px; }
+  .mini-chip { padding: 7px 10px; border-radius: 8px; background: #e9e0ff; font-size: 12px; font-weight: 650; }
+  .mini-chip:last-child { background: #17131f; color: #fff; }
+  .gallery { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px; }
+  .gallery-item {
+    display: block; padding: 0; width: calc((100% - 16px) / 3); max-width: 145px;
+    min-width: 44px; min-height: 44px; aspect-ratio: 9 / 16;
+    max-height: 100%; border: 2px solid rgba(255,255,255,.4); border-radius: 13px;
+    overflow: hidden; background: #100e16; cursor: zoom-in;
+    box-shadow: 0 10px 20px rgba(0,0,0,.3);
+  }
+  .gallery-item:hover { border-color: var(--lime); }
+  .gallery-item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .single-image { width: 100%; height: 100%; object-fit: contain; }
+
+  .product-body { padding: 22px 20px 20px; display: flex; flex: 1; flex-direction: column; overflow-wrap: anywhere; }
+  .product-meta { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .category { color: var(--lavender); }
+  .product-number { color: var(--muted); font-size: 12px; font-weight: 700; }
+  h3 { font-size: 25px; line-height: 1.15; letter-spacing: -.035em; margin: 0 0 12px; }
+  .description { margin: 0 0 22px; color: var(--muted); }
+  h4 { margin: 0 0 10px; font-size: 14px; }
+  .inside { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 9px; font-size: 15px; }
+  .inside li { position: relative; padding-left: 25px; }
+  .inside li::before { content: "✓"; content: "✓" / ""; position: absolute; left: 0; color: var(--lime); font-weight: 800; }
+  .purchase { margin-top: auto; border-top: 1px solid var(--line); padding-top: 18px; }
+  .price-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .price { font-size: 34px; line-height: 1; font-weight: 850; letter-spacing: -.05em; }
+  .price-note { color: var(--muted); font-size: 13px; }
+  .is-placeholder { border: 1px dashed #a99cbe; padding: 3px 8px; border-radius: 6px; }
+  .buy { width: 100%; }
+  .buy:disabled { background: #2b2638; color: #d1c9df; border-color: #494055; cursor: not-allowed; opacity: 1; }
+
+  .faq { max-width: 780px; padding-bottom: 48px; }
+  .faq h2 { margin-bottom: 22px; }
+  .faq-item { border-bottom: 1px solid var(--line); }
+  .faq-item:first-child { border-top: 1px solid var(--line); }
+  summary { min-height: 56px; padding: 16px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; font-weight: 700; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .faq-icon { flex: none; color: var(--lime); font-size: 24px; line-height: 1; }
+  details[open] .faq-icon { transform: rotate(45deg); }
+  .faq-item p { margin: 0; padding: 0 24px 18px 0; color: var(--muted); }
+
+  footer { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 28px; padding-bottom: calc(30px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 14px; }
+  footer .brand { color: var(--text); }
+  footer p { margin: 10px 0 0; overflow-wrap: anywhere; }
+  footer a:not(.brand) { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: var(--lime); overflow-wrap: anywhere; }
+  #contact { margin-top: 12px; overflow-wrap: anywhere; }
+  .noscript { padding: 24px; }
+
+  dialog { width: min(92vw, 390px); max-height: 90vh; padding: 12px; border: 1px solid #625979; border-radius: 22px; background: var(--surface); color: var(--text); }
+  dialog::backdrop { background: rgba(5,3,10,.82); }
+  dialog img { display: block; width: 100%; max-height: 72vh; height: auto; object-fit: contain; border-radius: 12px; }
+  #dialog-close { display: grid; place-items: center; margin: 0 0 8px auto; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #625979; background: #2b2638; color: var(--text); font-size: 27px; line-height: 1; cursor: pointer; }
+
+  @media (max-width: 370px) {
+    .wrap { padding-inline: 16px; }
+    header, .hero { overflow-x: clip; }
+    .hero-phone:nth-child(2) { transform: translate(-76px, 16px) rotate(-11deg); }
+    .hero-phone:nth-child(3) { transform: translate(76px, 16px) rotate(11deg); }
+  }
+  @media (min-width: 700px) {
+    .wrap { padding-inline: 32px; }
+    .header-inner { flex-wrap: nowrap; }
+    .hero { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 32px; padding-block: 64px; }
+    .hero-art { margin: 0; height: 440px; }
+    .hero-phone { width: 170px; }
+    .hero-phone:nth-child(1) { width: 190px; }
+    .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 960px) {
+    .hero-art::before { width: 420px; height: 420px; }
+    .hero-phone { width: 190px; }
+    .hero-phone:nth-child(1) { width: 218px; }
+    .hero-phone:nth-child(2) { transform: translate(-135px, 16px) rotate(-13deg); }
+    .hero-phone:nth-child(3) { transform: translate(135px, 16px) rotate(13deg); }
+    .section { padding-top: 64px; }
+    .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .product-body { padding: 24px; }
+  }
+  @media (min-width: 700px) and (max-width: 959px) {
+    .hero-phone:nth-child(2) { transform: translate(-85px, 16px) rotate(-13deg); width: 140px; }
+    .hero-phone:nth-child(3) { transform: translate(85px, 16px) rotate(13deg); width: 140px; }
+    .hero-phone:nth-child(1) { width: 160px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
+  @media (max-width: 699px) {
+    .header-inner { flex-wrap: nowrap; gap: 4px; }
+    #header-brand { min-width: 0; }
+    .header-inner .brand { gap: 8px; font-size: 14px; line-height: 1.2; }
+    .header-inner nav { flex: none; gap: 0; }
+    .header-inner nav a { padding: 0 6px; font-size: 13px; }
+    .hero-phone { width: 120px; }
+    .hero-phone:nth-child(1) { width: 142px; }
+    .hero-phone:nth-child(2) { transform: translate(-86px, 16px) rotate(-11deg); }
+    .hero-phone:nth-child(3) { transform: translate(86px, 16px) rotate(11deg); }
+  }
+
+  @media (max-width: 370px) {
+    .hero .hero-phone { width: 108px; }
+    .hero .hero-phone:nth-child(1) { width: 124px; }
+    .hero .hero-phone:nth-child(2) { transform: translate(-72px, 16px) rotate(-11deg); }
+    .hero .hero-phone:nth-child(3) { transform: translate(72px, 16px) rotate(11deg); }
+  }
+  @media (max-width: 340px) {
+    .header-inner { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <p class="draft" id="draft" hidden></p>
+  <header>
+    <div class="wrap header-inner">
+      <div id="header-brand"></div>
+      <nav aria-label="Main">
+        <a id="nav-products" href="#products">The drops</a>
+        <a id="nav-faq" href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow" id="hero-eyebrow"></p>
+        <h1 id="hero-title"><span id="hero-line"></span><span class="highlight" id="hero-highlight"></span></h1>
+        <p class="tagline" id="hero-tagline"></p>
+        <div class="hero-actions">
+          <a class="button primary" id="hero-cta" href="#products"></a>
+          <a class="button secondary" id="hero-secondary" href="#faq"></a>
+        </div>
+      </div>
+      <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+    </section>
+
+    <div class="wrap"><ul class="perks" id="perks"></ul></div>
+
+    <section class="wrap section" id="products" aria-labelledby="products-heading">
+      <h2 id="products-heading"></h2>
+      <p class="section-intro" id="products-intro"></p>
+      <div class="product-grid" id="product-grid"></div>
+      <noscript><p class="noscript">Please turn on JavaScript in your browser to view this shop.</p></noscript>
+    </section>
+
+    <section class="wrap section faq" id="faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading"></h2>
+      <div id="faq-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div id="footer-brand"></div>
+      <div id="contact"></div>
+      <p id="footer-copy"></p>
+      <p id="footer-note"></p>
+      <a id="back-top" href="#top"></a>
+    </div>
+  </footer>
+
+  <dialog id="preview-dialog">
+    <button type="button" id="dialog-close"></button>
+    <img id="dialog-image" alt="">
+  </dialog>
+</body>
+</html>
