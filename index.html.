@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gi's Bot Hub</title>
+<style>
+body{margin:0;padding:16px;background:#0d0f14;color:#fff;font:16px -apple-system,sans-serif}
+h1{font-size:22px;margin:0 0 12px}
+.c{background:#181c26;border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.r{color:#9aa4b8;font-size:13px;margin-top:2px}
+a,button{background:#3b82f6;color:#fff;border:0;border-radius:10px;padding:10px 14px;font:600 14px -apple-system,sans-serif;text-decoration:none}
+.v{width:100%;background:#10b981;margin-bottom:12px;padding:14px;font-size:16px}
+#o{color:#a7f3d0;font-size:14px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<h1>Gi's AI Team Hub</h1>
+<button class="v" onclick="mic()">Tap to Speak &amp; Copy</button>
+<div id="o"></div><div id="l"></div>
+<script>
+const B=[["AI Jarvis","Tech & builds","f0b016d6-ec6c-4863-a653-ac6b3522da4e"],["Gisele","Socials & manager","DCC97D63-E63C-4290-8E5B-5A763D71F572"],["Moneymaker","Money & Depop","3f29d964-342a-48a6-99a0-75ae25dc4525"],["Personal Advisor","Money tracking","6e3afca3-90cc-404c-b030-0bc4b297c9b3"],["Trading Man","Trading & investing","6d750804-a7d7-41a5-9be6-9bd27d81a0f0"],["Mr Professor","US life & taxes","7e1686a6-82ff-46e4-982a-7fe401cf4aaa"]];
+l.innerHTML=B.map(([n,r,i])=>`<div class="c"><div><b>${n}</b><div class="r">${r}</div></div><a href="grokbot://app/v1/agent?id=${i}">Open</a></div>`).join("");
+function mic(){const S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S)return alert("Tap a bot directly.");const s=new S();o.textContent="Listening...";s.onresult=e=>{const t=e.results[0][0].transcript;o.textContent="Copied: "+t;navigator.clipboard?.writeText(t)};s.start();}
+</script>
+</body>
+</html>
