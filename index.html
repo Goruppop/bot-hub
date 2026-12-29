@@ -8,16 +8,27 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="J.A.R.V.I.S.">
 <meta name="theme-color" content="#030712">
-<title>J.A.R.V.I.S. Hub</title>
+<title>J.A.R.V.I.S. v4</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#030712;color:#e0f7ff;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
 body{overflow:hidden}
-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-.page{position:relative;z-index:1;height:100%;overflow:auto;-webkit-overflow-scrolling:touch;padding:max(14px,env(safe-area-inset-top)) 14px calc(84px + env(safe-area-inset-bottom))}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hud{position:fixed;z-index:4;top:0;left:0;right:0;padding:max(10px,env(safe-area-inset-top)) 14px 8px;background:linear-gradient(180deg,rgba(3,7,18,.92),rgba(3,7,18,.55) 70%,transparent);pointer-events:none}
+.hud>*{pointer-events:auto}
+.hudrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.greet{font-size:15px;font-weight:700;letter-spacing:.2px;color:#e0f2fe}
+.hudbtns{display:flex;gap:6px;align-items:center}
+.pill{border:1px solid rgba(34,211,238,.45);background:rgba(8,22,44,.72);color:#cffafe;border-radius:999px;padding:6px 10px;font:700 12px -apple-system,sans-serif;letter-spacing:.3px}
+.iconbtn{width:34px;height:34px;padding:0;border-radius:50%;display:grid;place-items:center}
+.iconbtn svg{width:16px;height:16px}
+.xpmeta{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:11px;letter-spacing:.6px;color:#7dd3fc;text-transform:uppercase}
+.bar{height:6px;border-radius:99px;background:rgba(14,165,233,.18);overflow:hidden;margin-top:4px;box-shadow:0 0 10px rgba(34,211,238,.25)}
+.bar>i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#818cf8);box-shadow:0 0 12px #22d3ee;transition:width .45s ease}
+.page{position:relative;z-index:1;height:100%;overflow:auto;-webkit-overflow-scrolling:touch;padding:calc(128px + env(safe-area-inset-top)) 14px calc(104px + env(safe-area-inset-bottom))}
 .page.off{display:none}
-h2{margin:4px 0 10px;font-size:18px;letter-spacing:1px;color:#7dd3fc}
-.card{background:rgba(8,22,44,.78);border:1px solid rgba(56,189,248,.4);border-radius:16px;padding:12px;margin-bottom:12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+h2{margin:2px 0 10px;font-size:18px;letter-spacing:1px;color:#7dd3fc}
+.card{background:rgba(8,22,44,.78);border:1px solid rgba(56,189,248,.4);border-radius:16px;padding:12px;margin-bottom:12px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .card h3{margin:0 0 8px;font-size:15px;color:#a5f3fc}
 label{display:block;font-size:12px;color:#94a3b8;margin:6px 0 3px}
 input,textarea,select{width:100%;background:#07111f;color:#f0f9ff;border:1px solid rgba(56,189,248,.35);border-radius:10px;padding:10px;font:16px -apple-system,sans-serif}
@@ -27,15 +38,16 @@ textarea{min-height:64px;resize:vertical}
 button,.btn{border:1px solid rgba(34,211,238,.55);border-radius:12px;background:linear-gradient(135deg,rgba(14,165,233,.4),rgba(37,99,235,.45));color:#fff;font:600 14px -apple-system,sans-serif;padding:10px 12px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 button.on{background:#0ea5e9;box-shadow:0 0 14px #38bdf8}
 .muted{color:#94a3b8;font-size:13px}
-.out{margin-top:8px;font-size:14px;line-height:1.4;white-space:pre-wrap}
+.out{margin-top:8px;font-size:14px;line-height:1.45;white-space:pre-wrap}
 .item{border-top:1px solid rgba(56,189,248,.2);padding:8px 0}
 .item b{color:#7dd3fc}
-nav{position:fixed;z-index:3;left:0;right:0;bottom:0;display:flex;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(3,7,18,.88);border-top:1px solid rgba(56,189,248,.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-nav button{flex:1;padding:12px 4px;border-radius:14px;background:transparent;border-color:transparent;color:#94a3b8}
-nav button.on{color:#fff;background:rgba(14,165,233,.35);border-color:rgba(34,211,238,.5)}
+nav{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(420px,calc(100% - 22px));display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(6,14,28,.72);border:1px solid rgba(125,211,252,.38);box-shadow:0 8px 30px rgba(0,0,0,.45),0 0 24px rgba(14,165,233,.22);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+nav button{flex:1;flex-direction:column;gap:2px;padding:8px 2px 7px;border-radius:999px;background:transparent;border-color:transparent;color:#94a3b8;font-size:11px;font-weight:700}
+nav button svg{width:18px;height:18px}
+nav button.on{color:#fff;background:rgba(14,165,233,.38);border-color:rgba(34,211,238,.55);box-shadow:0 0 16px rgba(34,211,238,.28)}
 .corepage{display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden}
-.top{letter-spacing:3px;font-size:12px;color:#67e8f9;text-transform:uppercase}
-.stage{position:relative;width:100%;max-width:390px;height:min(430px,58vh)}
+.top{letter-spacing:3px;font-size:11px;color:#67e8f9;text-transform:uppercase}
+.stage{position:relative;width:100%;max-width:390px;height:min(430px,52vh);flex:1}
 .orb-wrap{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);width:180px;height:180px;display:grid;place-items:center;text-decoration:none}
 .ring{position:absolute;border-radius:50%;pointer-events:none}
 .r1{inset:0;border:2px dashed rgba(34,211,238,.55);animation:spin 18s linear infinite}
@@ -54,22 +66,58 @@ nav button.on{color:#fff;background:rgba(14,165,233,.35);border-color:rgba(34,21
 .foot{width:100%;max-width:360px;text-align:center}
 #voiceOut{min-height:18px;font-size:13px;color:#67e8f9;margin-bottom:8px}
 .mic{width:100%;border-radius:999px;padding:14px;font-size:15px}
+.fidget{margin-top:6px;margin-bottom:10px}
+.fidget.on{background:#7c3aed;border-color:#c4b5fd;box-shadow:0 0 16px #8b5cf6}
 #clock{font-size:42px;font-weight:700;letter-spacing:2px;text-align:center;color:#e0f2fe;margin:4px 0 8px}
 .flip{min-height:72px}
 .chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
 .chk input{width:22px;height:22px;margin-top:1px}
+.acc{padding:0;overflow:hidden}
+.acc>button.head{width:100%;justify-content:space-between;border:0;border-radius:0;background:transparent;padding:14px 12px;font-size:15px;color:#a5f3fc}
+.acc>button.head .chev{transition:transform .2s;color:#67e8f9}
+.acc.open>button.head .chev{transform:rotate(180deg)}
+.acc .body{display:none;padding:0 12px 12px}
+.acc.open .body{display:block}
+.sub{display:flex;gap:6px;margin-bottom:10px}
+.sub button{flex:1;padding:9px 6px;font-size:13px;border-radius:999px}
+.surprise{width:100%;padding:16px;border-radius:18px;font-size:17px;letter-spacing:.3px;box-shadow:0 0 24px rgba(34,211,238,.4)}
+.factimg{width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin:8px 0;display:block}
+.kicker{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#67e8f9}
+.choices{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.choices button{width:100%;justify-content:flex-start;text-align:left}
+.choices button.good{background:#059669;border-color:#6ee7b7;box-shadow:0 0 16px #34d399}
+.choices button.bad{background:#be123c;border-color:#fda4af}
+#toast{position:fixed;z-index:8;left:50%;top:calc(82px + env(safe-area-inset-top));transform:translate(-50%,-6px);white-space:nowrap;opacity:0;pointer-events:none;padding:8px 14px;border-radius:999px;background:rgba(8,30,52,.92);border:1px solid #67e8f9;color:#ecfeff;font:700 13px -apple-system,sans-serif;box-shadow:0 0 22px #22d3ee;transition:opacity .25s,transform .25s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes spinR{to{transform:rotate(-360deg)}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes floatC{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-6px)}}
+@media (prefers-reduced-motion:reduce){.ring,.core,.bot{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="g"></canvas>
 
+<header class="hud">
+  <div class="hudrow">
+    <div class="greet" id="greet">Hello, Gi</div>
+    <div class="hudbtns">
+      <span class="pill" id="streak">🔥 1</span>
+      <button class="pill iconbtn" id="soundBtn" onclick="toggleSound()" aria-label="Sound toggle"></button>
+    </div>
+  </div>
+  <div class="xpmeta"><span id="xpLabel">LVL 1 · Explorer · 0 XP</span><span id="xpNext">100 to next</span></div>
+  <div class="bar"><i id="xpBar"></i></div>
+</header>
+<div id="toast"></div>
+
 <section class="page corepage" id="tab-core">
-  <div class="top">GI // J.A.R.V.I.S. GALAXY CORE</div>
+  <div>
+    <div class="top">GI // J.A.R.V.I.S. GALAXY CORE</div>
+    <button class="pill fidget" id="fidgetBtn" onclick="toggleFidget()">Fidget Burst · Off</button>
+  </div>
   <div class="stage">
     <a class="orb-wrap" id="orb" href="grokbot://app/v1/agent?id=f0b016d6-ec6c-4863-a653-ac6b3522da4e">
       <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
@@ -87,142 +135,283 @@ nav button.on{color:#fff;background:rgba(14,165,233,.35);border-color:rgba(34,21
   </div>
 </section>
 
-<section class="page off" id="tab-research">
-  <h2>Research</h2>
-  <div class="card">
-    <div class="row" id="modes">
-      <button class="on" data-m="wiki" onclick="setMode('wiki')">Wiki</button>
-      <button data-m="papers" onclick="setMode('papers')">Papers</button>
-      <button data-m="dict" onclick="setMode('dict')">Define</button>
+<section class="page off" id="tab-discover">
+  <h2>Discover</h2>
+  <div class="sub" id="dmodes">
+    <button class="on" data-d="rabbit" onclick="setDiscover('rabbit')">Rabbit Hole</button>
+    <button data-d="trivia" onclick="setDiscover('trivia')">Trivia</button>
+    <button data-d="search" onclick="setDiscover('search')">Search</button>
+  </div>
+
+  <div id="pane-rabbit">
+    <div class="card">
+      <div class="row">
+        <button class="surprise" onclick="surpriseMe()">Surprise Me (+10 XP)</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button onclick="onThisDay()">On This Day</button>
+      </div>
+      <div id="factBox" class="out muted">Tap Surprise Me for something you've probably never learned.</div>
     </div>
-    <label>Search</label>
-    <input id="q" placeholder="Type a topic, paper, or word" enterkeyhint="search">
-    <div class="row" style="margin-top:8px">
-      <button onclick="research()">Search</button>
-      <button onclick="mic('q',true)">Speak</button>
+    <div class="card acc" id="vaultAcc">
+      <button class="head" onclick="toggleAcc(this)">Brain Vault <span class="chev">▾</span></button>
+      <div class="body"><div id="vault" class="muted">Saved facts live here.</div></div>
     </div>
-    <div class="row" style="margin-top:8px">
-      <button onclick="launch('scholar')">Scholar</button>
-      <button onclick="launch('wolf')">Wolfram</button>
-      <button onclick="launch('khan')">Khan</button>
-      <button onclick="launch('yt')">YouTube</button>
+  </div>
+
+  <div id="pane-trivia" hidden>
+    <div class="card">
+      <div class="xpmeta" style="margin:0 0 8px"><span id="triviaMeta">Trivia streak 0</span><span>+15 XP if right</span></div>
+      <div id="triviaQ" class="out">Loading a question...</div>
+      <div class="choices" id="triviaChoices"></div>
+      <button style="width:100%;margin-top:10px" onclick="nextTrivia()">Next question</button>
     </div>
-    <div id="res" class="out muted">Results show up here.</div>
+  </div>
+
+  <div id="pane-search" hidden>
+    <div class="card">
+      <div class="row" id="modes">
+        <button class="on" data-m="wiki" onclick="setMode('wiki')">Wiki</button>
+        <button data-m="papers" onclick="setMode('papers')">Papers</button>
+        <button data-m="dict" onclick="setMode('dict')">Define</button>
+      </div>
+      <label>Search</label>
+      <input id="q" placeholder="Type a topic, paper, or word" enterkeyhint="search">
+      <div class="row" style="margin-top:8px">
+        <button onclick="research()">Search</button>
+        <button onclick="mic('q',true)">Speak</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button onclick="launch('scholar')">Scholar</button>
+        <button onclick="launch('wolf')">Wolfram</button>
+        <button onclick="launch('khan')">Khan</button>
+        <button onclick="launch('yt')">YouTube</button>
+      </div>
+      <div id="res" class="out muted">Results show up here.</div>
+    </div>
   </div>
 </section>
 
 <section class="page off" id="tab-school">
   <h2>School</h2>
-  <div class="card">
-    <h3>Focus Timer</h3>
-    <div id="clock">25:00</div>
-    <div class="row">
-      <button onclick="preset(25)">25m</button>
-      <button onclick="preset(15)">15m</button>
-      <button onclick="preset(5)">5m</button>
+  <div class="card acc open">
+    <button class="head" onclick="toggleAcc(this)">Focus Timer <span class="chev">▾</span></button>
+    <div class="body">
+      <div id="clock">25:00</div>
+      <div class="row">
+        <button onclick="preset(25)">25m</button>
+        <button onclick="preset(15)">15m</button>
+        <button onclick="preset(5)">5m</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button onclick="toggleTimer()">Start / Pause</button>
+        <button onclick="resetTimer()">Reset</button>
+      </div>
+      <div id="timerMsg" class="muted" style="margin-top:6px">Finish a session for +25 XP.</div>
     </div>
-    <div class="row" style="margin-top:8px">
-      <button onclick="toggleTimer()">Start / Pause</button>
-      <button onclick="resetTimer()">Reset</button>
-    </div>
-    <div id="timerMsg" class="muted" style="margin-top:6px">A soft chime plays when time is up.</div>
   </div>
-  <div class="card">
-    <h3>Flashcards &amp; Notes</h3>
-    <label>Front</label><input id="front" placeholder="Question or title">
-    <label>Back</label><textarea id="back" placeholder="Answer or note"></textarea>
-    <div class="row" style="margin-top:8px">
-      <button onclick="addCard()">Save card</button>
-      <button onclick="mic('front')">Voice front</button>
+  <div class="card acc">
+    <button class="head" onclick="toggleAcc(this)">Flashcards &amp; Notes <span class="chev">▾</span></button>
+    <div class="body">
+      <label>Front</label><input id="front" placeholder="Question or title">
+      <label>Back</label><textarea id="back" placeholder="Answer or note"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button onclick="addCard()">Save card</button>
+        <button onclick="mic('front')">Voice front</button>
+      </div>
+      <div id="cards"></div>
     </div>
-    <div id="cards"></div>
   </div>
-  <div class="card">
-    <h3>Grade Needed on Final</h3>
-    <label>Current grade %</label><input id="cur" type="number" inputmode="decimal" placeholder="82">
-    <label>Target grade %</label><input id="tgt" type="number" inputmode="decimal" placeholder="90">
-    <label>Final exam weight %</label><input id="wt" type="number" inputmode="decimal" placeholder="20">
-    <button style="width:100%;margin-top:8px" onclick="gradeNeed()">Calculate</button>
-    <div id="gradeOut" class="out"></div>
-  </div>
-  <div class="card">
-    <h3>Quick Citation</h3>
-    <label>Author</label><input id="cAuthor" placeholder="Last, First">
-    <label>Title</label><input id="cTitle" placeholder="Article or page title">
-    <label>Site / publisher</label><input id="cSite" placeholder="Website name">
-    <label>Year</label><input id="cYear" placeholder="2026">
-    <label>URL</label><input id="cUrl" placeholder="https://">
-    <div class="row" style="margin-top:8px">
-      <button onclick="cite('mla')">MLA</button>
-      <button onclick="cite('apa')">APA</button>
+  <div class="card acc">
+    <button class="head" onclick="toggleAcc(this)">Grade Needed on Final <span class="chev">▾</span></button>
+    <div class="body">
+      <label>Current grade %</label><input id="cur" type="number" inputmode="decimal" placeholder="82">
+      <label>Target grade %</label><input id="tgt" type="number" inputmode="decimal" placeholder="90">
+      <label>Final exam weight %</label><input id="wt" type="number" inputmode="decimal" placeholder="20">
+      <button style="width:100%;margin-top:8px" onclick="gradeNeed()">Calculate</button>
+      <div id="gradeOut" class="out"></div>
     </div>
-    <div id="citeOut" class="out"></div>
+  </div>
+  <div class="card acc">
+    <button class="head" onclick="toggleAcc(this)">Quick Citation <span class="chev">▾</span></button>
+    <div class="body">
+      <label>Author</label><input id="cAuthor" placeholder="Last, First">
+      <label>Title</label><input id="cTitle" placeholder="Article or page title">
+      <label>Site / publisher</label><input id="cSite" placeholder="Website name">
+      <label>Year</label><input id="cYear" placeholder="2026">
+      <label>URL</label><input id="cUrl" placeholder="https://">
+      <div class="row" style="margin-top:8px">
+        <button onclick="cite('mla')">MLA</button>
+        <button onclick="cite('apa')">APA</button>
+      </div>
+      <div id="citeOut" class="out"></div>
+    </div>
   </div>
 </section>
 
 <section class="page off" id="tab-future">
   <h2>Future</h2>
-  <div class="card">
-    <h3>Compound Growth</h3>
-    <label>Monthly contribution $</label><input id="mAmt" type="number" inputmode="decimal" placeholder="50">
-    <label>Annual return %</label><input id="mRate" type="number" inputmode="decimal" placeholder="7">
-    <label>Years</label><input id="mYears" type="number" inputmode="decimal" placeholder="10">
-    <button style="width:100%;margin-top:8px" onclick="grow()">Project</button>
-    <div id="growOut" class="out"></div>
-  </div>
-  <div class="card">
-    <h3>Impulse Spend Pause</h3>
-    <label>Item price $</label><input id="price" type="number" inputmode="decimal" placeholder="40">
-    <label>Hourly pay $</label><input id="pay" type="number" inputmode="decimal" placeholder="15">
-    <button style="width:100%;margin-top:8px" onclick="pauseCheck()">Check</button>
-    <div id="pauseOut" class="out"></div>
-    <div class="row" style="margin-top:8px">
-      <button onclick="saveSkip()">Skip &amp; Save It</button>
-      <button onclick="stillNeed()">Still Need It</button>
+  <div class="card acc open">
+    <button class="head" onclick="toggleAcc(this)">Compound Growth <span class="chev">▾</span></button>
+    <div class="body">
+      <label>Monthly contribution $</label><input id="mAmt" type="number" inputmode="decimal" placeholder="50">
+      <label>Annual return %</label><input id="mRate" type="number" inputmode="decimal" placeholder="7">
+      <label>Years</label><input id="mYears" type="number" inputmode="decimal" placeholder="10">
+      <button style="width:100%;margin-top:8px" onclick="grow()">Project</button>
+      <div id="growOut" class="out"></div>
     </div>
-    <div id="savedOut" class="muted" style="margin-top:6px"></div>
   </div>
-  <div class="card">
-    <h3>Unstick Me</h3>
-    <label>Big task</label><input id="task" placeholder="Study for bio test">
-    <button style="width:100%;margin-top:8px" onclick="unstick()">Break into 3 tiny steps</button>
-    <div id="steps"></div>
-    <button style="width:100%;margin-top:8px" onclick="twoMin()">2-minute start</button>
-    <div id="twoOut" class="muted" style="margin-top:6px"></div>
+  <div class="card acc">
+    <button class="head" onclick="toggleAcc(this)">Impulse Spend Pause <span class="chev">▾</span></button>
+    <div class="body">
+      <label>Item price $</label><input id="price" type="number" inputmode="decimal" placeholder="40">
+      <label>Hourly pay $</label><input id="pay" type="number" inputmode="decimal" placeholder="15">
+      <button style="width:100%;margin-top:8px" onclick="pauseCheck()">Check</button>
+      <div id="pauseOut" class="out"></div>
+      <div class="row" style="margin-top:8px">
+        <button onclick="saveSkip()">Skip &amp; Save It</button>
+        <button onclick="stillNeed()">Still Need It</button>
+      </div>
+      <div id="savedOut" class="muted" style="margin-top:6px"></div>
+    </div>
   </div>
-  <div class="card">
-    <h3>Vibes &amp; Watchlist</h3>
-    <div class="row">
-      <button class="on" id="tagA" onclick="setTag('anime')">Anime (OP MC)</button>
-      <button id="tagM" onclick="setTag('music')">Music Picks</button>
+  <div class="card acc">
+    <button class="head" onclick="toggleAcc(this)">Unstick Me <span class="chev">▾</span></button>
+    <div class="body">
+      <label>Big task</label><input id="task" placeholder="Study for bio test">
+      <button style="width:100%;margin-top:8px" onclick="unstick()">Break into 3 tiny steps</button>
+      <div id="steps"></div>
+      <button style="width:100%;margin-top:8px" onclick="twoMin()">2-minute start</button>
+      <div id="twoOut" class="muted" style="margin-top:6px"></div>
     </div>
-    <label>Add a title</label>
-    <input id="vibe" placeholder="Show or song">
-    <div class="row" style="margin-top:8px">
-      <button onclick="addVibe()">Save</button>
-      <button onclick="discover()">Discover</button>
+  </div>
+  <div class="card acc">
+    <button class="head" onclick="toggleAcc(this)">Vibes &amp; Watchlist <span class="chev">▾</span></button>
+    <div class="body">
+      <div class="row">
+        <button class="on" id="tagA" onclick="setTag('anime')">Anime (OP MC)</button>
+        <button id="tagM" onclick="setTag('music')">Music Picks</button>
+      </div>
+      <label>Add a title</label>
+      <input id="vibe" placeholder="Show or song">
+      <div class="row" style="margin-top:8px">
+        <button onclick="addVibe()">Save</button>
+        <button onclick="discover()">Discover</button>
+      </div>
+      <div id="vibes"></div>
     </div>
-    <div id="vibes"></div>
   </div>
 </section>
 
 <nav>
-  <button class="on" data-t="core" onclick="show('core')">Core</button>
-  <button data-t="research" onclick="show('research')">Research</button>
-  <button data-t="school" onclick="show('school')">School</button>
-  <button data-t="future" onclick="show('future')">Future</button>
+  <button class="on" data-t="core" onclick="show('core')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>Core</button>
+  <button data-t="discover" onclick="show('discover')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/><path d="M11 8v6M8 11h6"/></svg>Discover</button>
+  <button data-t="school" onclick="show('school')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg>School</button>
+  <button data-t="future" onclick="show('future')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18V9M10 18V5M16 18v-7M22 18H2"/><path d="M14 6l4-3 3 2"/></svg>Future</button>
 </nav>
 
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
-const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function decodeEntities(s){
+  const t=document.createElement("textarea");
+  t.innerHTML=String(s??"");
+  return t.value;
+}
+
+const TITLES=["Explorer","Builder","Strategist","Architect","Iron Mind"];
+function levelInfo(xp){
+  xp=Math.max(0,+xp||0);
+  const level=Math.floor(xp/100)+1;
+  const title=TITLES[Math.min(level-1,TITLES.length-1)];
+  const into=xp%100;
+  return {level,title,into,need:100-into,xp};
+}
+function todayKey(d=new Date()){
+  const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");
+  return y+"-"+m+"-"+day;
+}
+function shiftDay(key,delta){
+  const [y,m,d]=key.split("-").map(Number);
+  const dt=new Date(y,m-1,d+delta);
+  return todayKey(dt);
+}
+function touchStreak(){
+  const today=todayKey();
+  const st=load("jv4streak",{last:"",count:0});
+  if(st.last===today)return st.count||1;
+  if(st.last===shiftDay(today,-1))st.count=(st.count||0)+1;
+  else st.count=1;
+  st.last=today;
+  save("jv4streak",st);
+  return st.count;
+}
+function greeting(h=new Date().getHours()){
+  if(h<12)return "Good morning, Gi";
+  if(h<17)return "Good afternoon, Gi";
+  return "Good evening, Gi";
+}
+let soundOn=load("jv4sound",true);
+function renderSound(){
+  const b=$("soundBtn");
+  b.innerHTML=soundOn
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 10l5 5M21 10l-5 5"/></svg>';
+  b.setAttribute("aria-pressed",soundOn?"true":"false");
+}
+function toggleSound(){soundOn=!soundOn;save("jv4sound",soundOn);renderSound();if(soundOn)tone([660],.08)}
+function tone(freqs,dur=.16,type="sine"){
+  if(!soundOn)return;
+  try{
+    const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+    const a=tone.ctx||(tone.ctx=new A());
+    if(a.state==="suspended")a.resume();
+    freqs.forEach((f,i)=>{
+      const o=a.createOscillator(),g=a.createGain();
+      o.type=type;o.frequency.value=f;o.connect(g);g.connect(a.destination);
+      const t=a.currentTime+i*.09;
+      g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(.16,t+.02);
+      g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      o.start(t);o.stop(t+dur+.04);
+    });
+  }catch(e){}
+}
+function chime(){tone([523,659,784],.32)}
+let toastTimer=null;
+function toast(msg){
+  const el=$("toast");
+  el.textContent=msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove("show"),1600);
+}
+function renderXP(){
+  const info=levelInfo(load("jv4xp",0));
+  $("xpLabel").textContent="LVL "+info.level+" · "+info.title+" · "+info.xp+" XP";
+  $("xpNext").textContent=info.need+" to next";
+  $("xpBar").style.width=info.into+"%";
+  $("streak").textContent="🔥 "+(load("jv4streak",{count:1}).count||1);
+  $("greet").textContent=greeting();
+}
+function addXP(n,reason){
+  const before=levelInfo(load("jv4xp",0));
+  const xp=before.xp+n;
+  save("jv4xp",xp);
+  const after=levelInfo(xp);
+  renderXP();
+  toast("+"+n+" XP · "+reason+(after.level>before.level?" · Level up!":""));
+  tone(after.level>before.level?[523,659,784,1046]:[740,988],.18,"triangle");
+}
+
 function show(t){
   document.querySelectorAll(".page").forEach(p=>p.classList.add("off"));
   $("tab-"+t).classList.remove("off");
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
 }
+function toggleAcc(btn){btn.parentElement.classList.toggle("open")}
 async function copyText(t){
   try{await navigator.clipboard.writeText(t);return true}catch(e){
     const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();
@@ -246,18 +435,304 @@ function mic(target,search){
   try{r.start()}catch(e){}
 }
 
-const c=$("g"),x=c.getContext("2d");let W,H,S=[];
-function sz(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;S=Array.from({length:110},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.8+.4)*devicePixelRatio,v:(Math.random()*.35+.08)*devicePixelRatio,a:Math.random()*6.28,h:Math.random()<.7?195:255}))}
+const c=$("g"),x=c.getContext("2d");
+let W,H,S=[],dust=[],waves=[];
+const ptr={x:0,y:0,on:false,down:false};
+let fidget=false;
+function sz(){
+  W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;
+  S=Array.from({length:120},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.8+.4)*devicePixelRatio,v:(Math.random()*.35+.08)*devicePixelRatio,a:Math.random()*6.28,h:Math.random()<.7?195:255}));
+}
 addEventListener("resize",sz);sz();
+function spawnDust(px,py){
+  for(let i=0;i<3;i++){
+    dust.push({x:px,y:py,vx:(Math.random()-.5)*2.2*devicePixelRatio,vy:(Math.random()-.5)*2.2*devicePixelRatio,life:1,h:Math.random()<.55?190:275,r:(Math.random()*2.2+1)*devicePixelRatio});
+  }
+  if(dust.length>180)dust.splice(0,dust.length-180);
+}
+function point(e){
+  const t=e.touches?e.touches[0]:e;
+  if(!t)return null;
+  return {x:t.clientX*devicePixelRatio,y:t.clientY*devicePixelRatio};
+}
+addEventListener("pointerdown",e=>{
+  const p=point(e);if(!p)return;
+  ptr.x=p.x;ptr.y=p.y;ptr.on=true;ptr.down=true;spawnDust(p.x,p.y);
+  if(fidget && !$("tab-core").classList.contains("off") && !e.target.closest("a,button,input,textarea,nav,.hud")){
+    waves.push({x:p.x,y:p.y,r:8*devicePixelRatio,life:1});
+    tone([420,640,880],.22,"sine");
+  }
+},{passive:true});
+addEventListener("pointermove",e=>{
+  const p=point(e);if(!p)return;
+  ptr.x=p.x;ptr.y=p.y;ptr.on=true;
+  if(ptr.down||e.pointerType==="touch")spawnDust(p.x,p.y);
+},{passive:true});
+addEventListener("pointerup",()=>{ptr.down=false},{passive:true});
+addEventListener("pointercancel",()=>{ptr.down=false;ptr.on=false},{passive:true});
+addEventListener("touchmove",e=>{
+  const p=point(e);if(!p)return;
+  ptr.x=p.x;ptr.y=p.y;ptr.on=true;ptr.down=true;spawnDust(p.x,p.y);
+},{passive:true});
+addEventListener("touchend",()=>{ptr.down=false},{passive:true});
+function toggleFidget(){
+  fidget=!fidget;
+  const b=$("fidgetBtn");
+  b.classList.toggle("on",fidget);
+  b.textContent=fidget?"Fidget Burst · On":"Fidget Burst · Off";
+}
 (function loop(){
   x.fillStyle="#030712";x.fillRect(0,0,W,H);
   [[.2,.25,"rgba(56,189,248,.14)"],[.82,.3,"rgba(99,102,241,.15)"],[.5,.78,"rgba(14,165,233,.12)"]].forEach(([px,py,col])=>{
     const g=x.createRadialGradient(W*px,H*py,0,W*px,H*py,W*.55);g.addColorStop(0,col);g.addColorStop(1,"transparent");x.fillStyle=g;x.fillRect(0,0,W,H);
   });
-  for(const s of S){s.y-=s.v;s.x+=Math.sin(s.a+=.01)*.18*devicePixelRatio;if(s.y<0)s.y=H;
-    x.fillStyle="hsla("+s.h+",95%,82%,"+(.35+.65*Math.abs(Math.sin(s.a)))+")";x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill()}
+  const pull=150*devicePixelRatio;
+  for(const s of S){
+    s.y-=s.v;s.x+=Math.sin(s.a+=.01)*.18*devicePixelRatio;
+    if(ptr.on){
+      const dx=ptr.x-s.x,dy=ptr.y-s.y,d=Math.hypot(dx,dy)||1;
+      if(d<pull){const f=(1-d/pull)*.08;s.x+=dx*f;s.y+=dy*f}
+    }
+    if(s.y<0)s.y=H;if(s.x<0)s.x=W;if(s.x>W)s.x=0;
+    x.fillStyle="hsla("+s.h+",95%,82%,"+(.35+.65*Math.abs(Math.sin(s.a)))+")";
+    x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill();
+  }
+  for(let i=dust.length-1;i>=0;i--){
+    const p=dust[i];p.x+=p.vx;p.y+=p.vy;p.life-=.028;
+    if(p.life<=0){dust.splice(i,1);continue}
+    x.fillStyle="hsla("+p.h+",95%,72%,"+p.life+")";
+    x.beginPath();x.arc(p.x,p.y,p.r*p.life,0,6.28);x.fill();
+  }
+  for(let i=waves.length-1;i>=0;i--){
+    const w=waves[i];w.r+=7*devicePixelRatio;w.life-=.03;
+    if(w.life<=0){waves.splice(i,1);continue}
+    x.strokeStyle="rgba(103,232,249,"+w.life+")";x.lineWidth=2*devicePixelRatio;
+    x.beginPath();x.arc(w.x,w.y,w.r,0,6.28);x.stroke();
+    x.strokeStyle="rgba(167,139,250,"+(w.life*.7)+")";
+    x.beginPath();x.arc(w.x,w.y,w.r*.72,0,6.28);x.stroke();
+  }
   requestAnimationFrame(loop);
 })();
+
+const FACTS=[
+  {title:"Compound interest",extract:"Money can earn money on the money it already earned. A small monthly amount left alone for years can grow faster than the deposits themselves, which is why starting early beats starting big.",url:"https://en.wikipedia.org/wiki/Compound_interest"},
+  {title:"The Rule of 72",extract:"Divide 72 by a yearly growth rate to estimate how many years it takes money to double. At 8% a year, money roughly doubles in about 9 years.",url:"https://en.wikipedia.org/wiki/Rule_of_72"},
+  {title:"Inflation",extract:"If prices rise faster than your savings grow, the same dollars buy less later. That is why cash sitting still can quietly lose buying power.",url:"https://en.wikipedia.org/wiki/Inflation"},
+  {title:"Opportunity cost",extract:"Every choice costs the next best thing you did not pick. Buying something now can mean giving up what that money could have become later.",url:"https://en.wikipedia.org/wiki/Opportunity_cost"},
+  {title:"Moore's law",extract:"For decades, the number of transistors on a chip roughly doubled about every two years, which is a big reason phones got wildly more powerful.",url:"https://en.wikipedia.org/wiki/Moore%27s_law"},
+  {title:"A day on Venus",extract:"Venus spins so slowly that one Venus day is longer than one Venus year. It also spins backward compared with most planets.",url:"https://en.wikipedia.org/wiki/Venus"},
+  {title:"Neutron stars",extract:"A teaspoon of neutron-star material would weigh about as much as a mountain. These stars are what remain after some huge stars collapse.",url:"https://en.wikipedia.org/wiki/Neutron_star"},
+  {title:"Octopus neurons",extract:"An octopus has most of its neurons in its arms, not its brain. Each arm can taste and react somewhat on its own.",url:"https://en.wikipedia.org/wiki/Octopus"},
+  {title:"The spacing effect",extract:"Your brain remembers more when you study in short sessions spread out over days, instead of one long cram the night before.",url:"https://en.wikipedia.org/wiki/Spacing_effect"},
+  {title:"Zeigarnik effect",extract:"Unfinished tasks stick in your mind more than finished ones. Starting a tiny first step can make a big task feel less stuck.",url:"https://en.wikipedia.org/wiki/Zeigarnik_effect"},
+  {title:"Light-year",extract:"A light-year is a distance, not a time. It is how far light travels in one year, about 9.46 trillion kilometers.",url:"https://en.wikipedia.org/wiki/Light-year"},
+  {title:"Bananas are berries",extract:"In botany, a banana counts as a berry, while a strawberry does not. Plant categories follow flower structure, not grocery-store names.",url:"https://en.wikipedia.org/wiki/Berry"},
+  {title:"Honey never spoils",extract:"Sealed honey can last for years because it is low in water and naturally acidic, which makes it hard for microbes to grow.",url:"https://en.wikipedia.org/wiki/Honey"},
+  {title:"Your brain's night shift",extract:"During sleep, the brain helps lock in memories from the day. A short focused study session plus sleep can beat a tired all-nighter.",url:"https://en.wikipedia.org/wiki/Memory_consolidation"}
+];
+const QUIZ=[
+  {q:"What does the Rule of 72 estimate?",a:"Years for money to double",w:["Your credit score","How much tax you owe","The price of gold"]},
+  {q:"Compound interest means you earn interest on...",a:"Your original money plus past interest",w:["Only new deposits","Only the bank's profit","Your paycheck before taxes"]},
+  {q:"Inflation mainly means...",a:"Prices rise, so money buys less",w:["Prices always fall","Banks stop lending","Stocks stop moving"]},
+  {q:"Which planet has a day longer than its year?",a:"Venus",w:["Mars","Earth","Jupiter"]},
+  {q:"A light-year measures...",a:"Distance",w:["Time","Brightness","Speed of sound"]},
+  {q:"Most of an octopus's neurons are in its...",a:"Arms",w:["Eyes","Ink sac","Shell"]},
+  {q:"The spacing effect says memory is better when you...",a:"Study in short sessions over days",w:["Cram once all night","Only reread highlights","Study with the TV loud"]},
+  {q:"Opportunity cost is...",a:"The next best thing you give up",w:["The sticker price only","A bank fee","A type of tax refund"]},
+  {q:"Moore's law is about...",a:"Transistors on chips roughly doubling",w:["Ocean tides","Human height","Stock dividends"]},
+  {q:"In botany, which one is a berry?",a:"Banana",w:["Strawberry","Raspberry","Blackberry"]},
+  {q:"A neutron star is famous for being...",a:"Extremely dense",w:["Made of ice","Hollow","Colder than space dust"]},
+  {q:"Diversifying money usually means...",a:"Not putting everything in one place",w:["Spending it all today","Keeping only cash under a bed","Buying one single stock"]},
+  {q:"An index fund is designed to...",a:"Track a basket of investments",w:["Guarantee no losses","Replace a bank password","Predict tomorrow's prices"]},
+  {q:"ADHD starting trouble is often helped by...",a:"One tiny first step",w:["Waiting for perfect motivation","Doing every task at once","Skipping breaks forever"]}
+];
+
+let currentFact=null,factDeck=FACTS.slice(),quizDeck=[],trivia=null,triviaLocked=false,triviaStreak=load("jv4trivia",0),triviaQueue=[];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function bite(text,n=420){
+  text=String(text||"").replace(/\s+/g," ").trim();
+  if(text.length<=n)return text;
+  const cut=text.slice(0,n);
+  const p=Math.max(cut.lastIndexOf(". "),cut.lastIndexOf("! "));
+  return (p>140?cut.slice(0,p+1):cut.trim())+"…";
+}
+function boring(d){
+  const t=(d.title||"")+" "+(d.extract||"");
+  if(d.type&&d.type!=="standard")return true;
+  if((d.extract||"").length<70)return true;
+  if(/may refer to|disambiguation/i.test(d.extract||""))return true;
+  if(/^[A-Z]?\d/.test(d.title||""))return true;
+  if(/\b(killed|killing|bomb|massacre|airstrike|shooting|murder|conquest|battle)\b/i.test(t))return true;
+  return false;
+}
+function fromSummary(d,kicker){
+  return {
+    title:d.title||d.normalizedtitle||"Discovery",
+    extract:bite(d.extract||""),
+    url:(d.content_urls&&d.content_urls.desktop&&d.content_urls.desktop.page)||("https://en.wikipedia.org/wiki/"+encodeURIComponent(d.title||"")),
+    thumb:(d.thumbnail&&d.thumbnail.source)||(d.originalimage&&d.originalimage.source)||"",
+    kicker:kicker||"Rabbit Hole"
+  };
+}
+function fallbackFact(){
+  if(!factDeck.length)factDeck=FACTS.slice();
+  const i=Math.floor(Math.random()*factDeck.length);
+  const f=factDeck.splice(i,1)[0];
+  return {title:f.title,extract:f.extract,url:f.url,thumb:"",kicker:"Offline deck"};
+}
+function interest(d){
+  const t=((d.title||"")+" "+(d.extract||"")+" "+(d.description||"")).toLowerCase();
+  let s=0;
+  if(/\b(space|planet|star|galaxy|ocean|brain|money|science|animal|light|ancient|invent|physics|psychology|finance|bank|cell|species|volcano|quantum|memory|sleep)\b/.test(t))s+=3;
+  if(d.thumbnail||d.originalimage)s+=1;
+  if(/\b(footballer|baseball|politician|born|cricketer|actor|singer|album|village|municipality|census)\b/.test(t))s-=3;
+  if(/\b(is an american|is a british|was an american)\b/.test(t) && /\b(player|politician|actor)\b/.test(t))s-=2;
+  return s;
+}
+async function fetchRandomWiki(){
+  const found=[];
+  for(let i=0;i<4;i++){
+    try{
+      const r=await fetch("https://en.wikipedia.org/api/rest_v1/page/random/summary");
+      if(!r.ok)continue;
+      const d=await r.json();
+      if(!boring(d))found.push(d);
+    }catch(e){break}
+  }
+  try{
+    const r=await fetch("https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=12&prop=extracts|pageimages|info|description&exintro=1&explaintext=1&exchars=500&piprop=thumbnail&pithumbsize=480&inprop=url&format=json&origin=*");
+    const d=await r.json();
+    for(const p of Object.values((d.query&&d.query.pages)||{})){
+      const item={title:p.title,extract:p.extract,description:p.description,type:"standard",thumbnail:p.thumbnail,content_urls:{desktop:{page:p.fullurl}}};
+      if(!boring(item))found.push(item);
+    }
+  }catch(e){}
+  if(!found.length)return fallbackFact();
+  found.sort((a,b)=>interest(b)-interest(a));
+  const pick=found[0];
+  if(interest(pick)<3)return fallbackFact();
+  return fromSummary(pick,"Wikipedia");
+}
+function renderFact(f){
+  currentFact=f;
+  $("factBox").classList.remove("muted");
+  $("factBox").innerHTML='<div class="kicker">'+esc(f.kicker||"Rabbit Hole")+'</div><h3 style="margin:4px 0">'+esc(f.title)+'</h3>'
+    +(f.thumb?'<img class="factimg" alt="" src="'+esc(f.thumb)+'">':"")
+    +'<div>'+esc(f.extract)+'</div>'
+    +'<div class="row" style="margin-top:10px"><button onclick="saveVault()">Save to Brain Vault</button><button onclick="askJarvis()">Ask Jarvis</button>'
+    +(f.url?'<a class="btn" target="_blank" rel="noopener" href="'+esc(f.url)+'">Read Full</a>':"")+"</div>";
+}
+async function surpriseMe(){
+  $("factBox").textContent="Opening a rabbit hole...";
+  const f=await fetchRandomWiki();
+  renderFact(f);
+  addXP(10,"New Fact Learned!");
+}
+async function onThisDay(){
+  $("factBox").textContent="Checking this day in history...";
+  const now=new Date();
+  const mm=String(now.getMonth()+1).padStart(2,"0"),dd=String(now.getDate()).padStart(2,"0");
+  try{
+    const r=await fetch("https://en.wikipedia.org/api/rest_v1/feed/onthisday/events/"+mm+"/"+dd);
+    if(!r.ok)throw new Error("otd");
+    const d=await r.json();
+    const events=(d.events||[]).filter(e=>e&&e.text&&!/\b(killed|killing|bomb|massacre|airstrike|shooting|murder|attack|war|conquest|battle|captured)\b/i.test(e.text));
+    const pool=events.length?events:(d.events||[]);
+    if(!pool.length)throw new Error("empty");
+    const e=pool[Math.floor(Math.random()*pool.length)];
+    const p=(e.pages||[])[0]||{};
+    renderFact({
+      title:(e.year?e.year+" · ":"")+(p.normalizedtitle||p.title||"On this day"),
+      extract:bite(e.text+(p.extract?" "+p.extract:"")),
+      url:(p.content_urls&&p.content_urls.desktop&&p.content_urls.desktop.page)||"",
+      thumb:(p.thumbnail&&p.thumbnail.source)||"",
+      kicker:"On This Day"
+    });
+    addXP(10,"New Fact Learned!");
+  }catch(err){
+    renderFact(fallbackFact());
+    addXP(10,"New Fact Learned!");
+  }
+}
+function vaultItems(){return load("jv4vault",[])}
+function renderVault(){
+  const items=vaultItems();
+  $("vault").innerHTML=items.length?items.map(v=>'<div class="item"><b>'+esc(v.title)+'</b><div class="muted">'+esc(bite(v.extract,180))+'</div><div class="row" style="margin-top:6px">'+(v.url?'<a class="btn" target="_blank" rel="noopener" href="'+esc(v.url)+'">Read Full</a>':"")+'<button onclick="delVault(\''+esc(v.id)+'\')">Delete</button></div></div>').join(""):'<div class="muted">Nothing saved yet. Tap Save to Brain Vault on a fact.</div>';
+}
+function saveVault(){
+  if(!currentFact)return;
+  const items=vaultItems();
+  if(items.some(v=>v.title===currentFact.title&&v.extract===currentFact.extract)){toast("Already in Brain Vault");return}
+  items.unshift({id:String(Date.now()),title:currentFact.title,extract:currentFact.extract,url:currentFact.url||"",thumb:currentFact.thumb||""});
+  save("jv4vault",items.slice(0,60));
+  renderVault();
+  $("vaultAcc").classList.add("open");
+  toast("Saved to Brain Vault");
+}
+function delVault(id){save("jv4vault",vaultItems().filter(v=>v.id!==id));renderVault()}
+async function askJarvis(){
+  if(!currentFact)return;
+  const prompt="Explain "+currentFact.title+" to me like a friend with plain-English examples";
+  await copyText(prompt);
+  toast("Copied. Opening Jarvis");
+  location.href=$("orb").href;
+}
+function setDiscover(m){
+  ["rabbit","trivia","search"].forEach(k=>{$("pane-"+k).hidden=k!==m});
+  document.querySelectorAll("#dmodes button").forEach(b=>b.classList.toggle("on",b.dataset.d===m));
+  if(m==="trivia"&&!trivia)nextTrivia();
+}
+function fallbackQuestion(){
+  if(!quizDeck.length)quizDeck=shuffle(QUIZ);
+  const q=quizDeck.pop();
+  return {q:q.q,correct:q.a,choices:shuffle([q.a].concat(q.w)),source:"Built-in"};
+}
+async function pullTrivia(){
+  if(triviaQueue.length)return triviaQueue.shift();
+  try{
+    const r=await fetch("https://opentdb.com/api.php?amount=8&type=multiple");
+    const d=await r.json();
+    if(d.response_code===0&&d.results&&d.results.length){
+      triviaQueue=d.results.map(it=>({
+        q:decodeEntities(it.question),
+        correct:decodeEntities(it.correct_answer),
+        choices:shuffle([it.correct_answer].concat(it.incorrect_answers||[]).map(decodeEntities)),
+        source:decodeEntities(it.category||"Trivia")
+      }));
+      return triviaQueue.shift();
+    }
+  }catch(e){}
+  return fallbackQuestion();
+}
+async function nextTrivia(){
+  triviaLocked=false;
+  $("triviaQ").textContent="Loading a question...";
+  $("triviaChoices").innerHTML="";
+  trivia=await pullTrivia();
+  $("triviaMeta").textContent="Trivia streak "+triviaStreak;
+  $("triviaQ").innerHTML='<div class="kicker">'+esc(trivia.source)+'</div><div>'+esc(trivia.q)+"</div>";
+  $("triviaChoices").innerHTML=trivia.choices.map((ch,i)=>'<button data-i="'+i+'" onclick="answerTrivia(this)">'+esc(ch)+"</button>").join("");
+}
+function answerTrivia(btn){
+  if(triviaLocked||!trivia)return;
+  triviaLocked=true;
+  const picked=btn.textContent;
+  const ok=picked===trivia.correct;
+  [...$("triviaChoices").children].forEach(b=>{
+    if(b.textContent===trivia.correct)b.classList.add("good");
+    else if(b===btn)b.classList.add("bad");
+  });
+  if(ok){
+    triviaStreak++;
+    save("jv4trivia",triviaStreak);
+    addXP(15,"Trivia correct!");
+  }else{
+    triviaStreak=0;
+    save("jv4trivia",triviaStreak);
+    tone([220,180],.2,"sawtooth");
+  }
+  $("triviaMeta").textContent="Trivia streak "+triviaStreak+(ok?" · Nice!":" · Answer: "+trivia.correct);
+}
 
 let mode="wiki",lastCopy="",lastUrl="";
 function setMode(m){mode=m;document.querySelectorAll("#modes button").forEach(b=>b.classList.toggle("on",b.dataset.m===m))}
@@ -272,7 +747,7 @@ async function research(){
     if(mode==="wiki"){
       const s=await fetch("https://en.wikipedia.org/w/api.php?action=opensearch&origin=*&limit=1&format=json&search="+encodeURIComponent(q)).then(r=>r.json());
       const title=s[1]&&s[1][0];
-      if(!title){box.textContent="No Wikipedia match." ;return}
+      if(!title){box.textContent="No Wikipedia match.";return}
       const d=await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title)).then(r=>{if(!r.ok)throw new Error("wiki");return r.json()});
       lastCopy=(d.title||title)+"\n\n"+(d.extract||"");
       lastUrl=d.content_urls?.desktop?.page||("https://en.wikipedia.org/wiki/"+encodeURIComponent(title));
@@ -322,29 +797,25 @@ function toggleTimer(){
   running=true;$("timerMsg").textContent="Focusing...";
   tick=setInterval(()=>{
     left--;drawClock();
-    if(left<=0){stopTick();left=0;drawClock();$("timerMsg").textContent="Time's up. Nice work.";chime()}
+    if(left<=0){stopTick();left=0;drawClock();$("timerMsg").textContent="Time's up. Nice work. +25 XP";chime();addXP(25,"Focus session done")}
   },1000);
 }
 function resetTimer(){stopTick();left=total;drawClock();$("timerMsg").textContent="Reset."}
-function chime(){
-  try{
-    const A=window.AudioContext||window.webkitAudioContext;const a=new A();
-    [523,659,784].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);const t=a.currentTime+i*.18;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.start(t);o.stop(t+.4)});
-  }catch(e){}
-}
 
+function cardsKey(){return localStorage.getItem("jv4cards")!=null?"jv4cards":(localStorage.getItem("jv3cards")!=null?"jv3cards":"jv4cards")}
 function renderCards(){
-  const cards=load("jv3cards",[]);
+  const cards=load(cardsKey(),[]);
   $("cards").innerHTML=cards.map((c,i)=>'<div class="item flip" onclick="flipCard('+i+')"><b>'+esc(c.show?c.back:c.front)+'</b><div class="muted">'+(c.show?"Back · tap to flip":"Front · tap to flip")+'</div><button onclick="event.stopPropagation();delCard('+i+')">Delete</button></div>').join("")||'<div class="muted" style="margin-top:8px">No cards yet.</div>';
 }
 function addCard(){
   const front=$("front").value.trim(),back=$("back").value.trim();
   if(!front)return;
-  const cards=load("jv3cards",[]);cards.unshift({front,back:back||"(no back yet)",show:false});save("jv3cards",cards);
+  const cards=load(cardsKey(),[]);cards.unshift({front,back:back||"(no back yet)",show:false});save("jv4cards",cards);
   $("front").value="";$("back").value="";renderCards();
+  addXP(5,"Flashcard saved");
 }
-function flipCard(i){const cards=load("jv3cards",[]);cards[i].show=!cards[i].show;save("jv3cards",cards);renderCards()}
-function delCard(i){const cards=load("jv3cards",[]);cards.splice(i,1);save("jv3cards",cards);renderCards()}
+function flipCard(i){const cards=load(cardsKey(),[]);cards[i].show=!cards[i].show;save("jv4cards",cards);renderCards();addXP(5,"Flashcard flipped")}
+function delCard(i){const cards=load(cardsKey(),[]);cards.splice(i,1);save("jv4cards",cards);renderCards()}
 
 function gradeNeed(){
   const cur=+$("cur").value,tgt=+$("tgt").value,w=+$("wt").value;
@@ -378,21 +849,32 @@ function pauseCheck(){
   const hrs=price/pay;
   $("pauseOut").textContent="This costs about "+hrs.toFixed(1)+" hours of work. Pause and decide.";
 }
-function savedTotal(){return +load("jv3saved",0)||0}
+function savedKey(){return localStorage.getItem("jv4saved")!=null?"jv4saved":(localStorage.getItem("jv3saved")!=null?"jv3saved":"jv4saved")}
+function savedTotal(){return +load(savedKey(),0)||0}
 function showSaved(){$("savedOut").textContent="Saved by skipping: "+money(savedTotal())}
 function saveSkip(){
   if(!pendingPrice)pauseCheck();
   if(!pendingPrice)return;
-  save("jv3saved",savedTotal()+pendingPrice);showSaved();
+  save("jv4saved",savedTotal()+pendingPrice);showSaved();
   $("pauseOut").textContent="Skipped. "+money(pendingPrice)+" stays with you.";
+  addXP(15,"Skipped and saved");
 }
 function stillNeed(){$("pauseOut").textContent="If you still need it, buy it on purpose, not on impulse."}
 
+let unstickAwarded=false;
 function unstick(){
   const t=$("task").value.trim();
+  unstickAwarded=false;
   if(!t){$("steps").innerHTML='<div class="muted">Type the task first.</div>';return}
   const steps=["Open or gather what you need for: "+t,"Do only the first tiny piece for 2 minutes","Check it off, then do the next tiny piece"];
-  $("steps").innerHTML=steps.map((s,i)=>'<label class="chk"><input type="checkbox"><span>'+(i+1)+". "+esc(s)+"</span></label>").join("");
+  $("steps").innerHTML=steps.map((s,i)=>'<label class="chk"><input type="checkbox" onchange="checkUnstick()"><span>'+(i+1)+". "+esc(s)+"</span></label>").join("");
+}
+function checkUnstick(){
+  const boxes=[...$("steps").querySelectorAll("input[type=checkbox]")];
+  if(!unstickAwarded&&boxes.length===3&&boxes.every(b=>b.checked)){
+    unstickAwarded=true;
+    addXP(15,"Unstuck!");
+  }
 }
 let twoTick=null;
 function twoMin(){
@@ -404,26 +886,34 @@ function twoMin(){
 let vibeTag="anime";
 const seeds={anime:["One Punch Man","The Eminence in Shadow","Solo Leveling"],music:["Drake","PARTYNEXTDOOR","Rob49","ROA"]};
 function setTag(t){vibeTag=t;$("tagA").classList.toggle("on",t==="anime");$("tagM").classList.toggle("on",t==="music");renderVibes()}
+function vibeKey(){return localStorage.getItem("jv4vibes")!=null?"jv4vibes":(localStorage.getItem("jv3vibes")!=null?"jv3vibes":"jv4vibes")}
 function renderVibes(){
-  const all=load("jv3vibes",[]);
+  const all=load(vibeKey(),[]);
   const mine=all.filter(v=>v.tag===vibeTag);
   const seed=seeds[vibeTag].map(n=>'<div class="item"><b>'+esc(n)+'</b><div class="muted">Starter pick</div></div>').join("");
-  $("vibes").innerHTML=seed+mine.map(v=>'<div class="item"><b>'+esc(v.title)+'</b> <button onclick="delVibe(\''+v.id+'\')">Delete</button></div>').join("");
+  $("vibes").innerHTML=seed+mine.map(v=>'<div class="item"><b>'+esc(v.title)+'</b> <button onclick="delVibe(\''+esc(v.id)+'\')">Delete</button></div>').join("");
 }
 function addVibe(){
   const title=$("vibe").value.trim();if(!title)return;
-  const all=load("jv3vibes",[]);all.unshift({id:String(Date.now()),title,tag:vibeTag});save("jv3vibes",all);
+  const all=load(vibeKey(),[]);all.unshift({id:String(Date.now()),title,tag:vibeTag});save("jv4vibes",all);
   $("vibe").value="";renderVibes();
 }
-function delVibe(id){save("jv3vibes",load("jv3vibes",[]).filter(v=>v.id!==id));renderVibes()}
+function delVibe(id){save("jv4vibes",load(vibeKey(),[]).filter(v=>v.id!==id));renderVibes()}
 function discover(){
   const typed=$("vibe").value.trim();
   const q=typed||(vibeTag==="anime"?"overpowered main character anime":"Drake PARTYNEXTDOOR Rob49 ROA new music");
-  const url=vibeTag==="anime"?"https://www.youtube.com/results?search_query="+encodeURIComponent(q):"https://www.youtube.com/results?search_query="+encodeURIComponent(q+" music");
+  const url="https://www.youtube.com/results?search_query="+encodeURIComponent(vibeTag==="anime"?q:q+" music");
   window.open(url,"_blank");
 }
 
-renderCards();showSaved();renderVibes();drawClock();
+touchStreak();
+renderSound();
+renderXP();
+renderCards();
+showSaved();
+renderVibes();
+renderVault();
+drawClock();
 </script>
 </body>
 </html>
